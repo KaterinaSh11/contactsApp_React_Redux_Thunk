@@ -10,18 +10,16 @@ import {
   FavoritListPage,
   GroupListPage,
 } from "src/pages";
-// import { ContactDto } from "src/types/dto/ContactDto";
-// import { FavoriteContactsDto } from "src/types/dto/FavoriteContactsDto";
-// import { GroupContactsDto } from "src/types/dto/GroupContactsDto";
-// import { DATA_CONTACT, DATA_GROUP_CONTACT } from "src/__data__";
-import { fetchContacts } from "src/store/thunks/contactThunk";
+import { fetchContacts, fetchGroups } from "src/store/thunks";
+import { AppDispatch } from 'src/store';
 import { useDispatch } from "react-redux";
 
 export const MainApp = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     dispatch<any>(fetchContacts());
+    dispatch<any>(fetchGroups());
   }, [dispatch]);
 
   return (
@@ -32,70 +30,16 @@ export const MainApp = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Layout />}>
-            <Route
-              index
-              element={
-                <ContactListPage
-                  contactsState={contactsState}
-                  favoriteContactsState={favoriteContactsState}
-                  groupContactsState={groupContactsState}
-                />
-              }
-            />
+            <Route index element={<ContactListPage />} />
             <Route path="contact">
-              <Route
-                index
-                element={
-                  <ContactListPage
-                    contactsState={contactsState}
-                    favoriteContactsState={favoriteContactsState}
-                    groupContactsState={groupContactsState}
-                  />
-                }
-              />
-              <Route
-                path=":contactId"
-                element={
-                  <ContactPage
-                    contactsState={contactsState}
-                    favoriteContactsState={favoriteContactsState}
-                    groupContactsState={groupContactsState}
-                  />
-                }
-              />
+              <Route index element={<ContactListPage />} />
+              <Route path=":contactId" element={<ContactPage />} />
             </Route>
             <Route path="groups">
-              <Route
-                index
-                element={
-                  <GroupListPage
-                    contactsState={contactsState}
-                    favoriteContactsState={favoriteContactsState}
-                    groupContactsState={groupContactsState}
-                  />
-                }
-              />
-              <Route
-                path=":groupId"
-                element={
-                  <GroupPage
-                    contactsState={contactsState}
-                    favoriteContactsState={favoriteContactsState}
-                    groupContactsState={groupContactsState}
-                  />
-                }
-              />
+              <Route index element={<GroupListPage />} />
+              <Route path=":groupId" element={<GroupPage />} />
             </Route>
-            <Route
-              path="favorit"
-              element={
-                <FavoritListPage
-                  contactsState={contactsState}
-                  favoriteContactsState={favoriteContactsState}
-                  groupContactsState={groupContactsState}
-                />
-              }
-            />
+            <Route path="favorit" element={<FavoritListPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
