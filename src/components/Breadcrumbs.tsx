@@ -1,6 +1,6 @@
-import React, {memo} from 'react';
-import {Col, ListGroup, Row} from 'react-bootstrap';
-import {Link} from 'react-router-dom';
+import React, { memo } from 'react';
+import { Col, ListGroup, Row } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 
 interface BreadcrumbsProps {
   pathNames: string[]

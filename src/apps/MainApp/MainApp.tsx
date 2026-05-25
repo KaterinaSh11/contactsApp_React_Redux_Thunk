@@ -2,6 +2,8 @@ import React, { useEffect } from "react";
 import "./MainApp.scss";
 import { ThemeProvider } from "react-bootstrap";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useDispatch } from "react-redux";
+
 import { Layout } from "src/components/Layout";
 import {
   ContactListPage,
@@ -10,16 +12,20 @@ import {
   FavoritListPage,
   GroupListPage,
 } from "src/pages";
-import { fetchContacts, fetchGroups } from "src/store/thunks";
-import { AppDispatch } from 'src/store';
-import { useDispatch } from "react-redux";
+
+import {
+  fetchContacts,
+  fetchGroups,
+  fetchFavorites,
+} from "src/store/thunks";
 
 export const MainApp = () => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useDispatch();
 
   useEffect(() => {
     dispatch<any>(fetchContacts());
     dispatch<any>(fetchGroups());
+    dispatch<any>(fetchFavorites());
   }, [dispatch]);
 
   return (
@@ -31,14 +37,17 @@ export const MainApp = () => {
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<ContactListPage />} />
+
             <Route path="contact">
               <Route index element={<ContactListPage />} />
               <Route path=":contactId" element={<ContactPage />} />
             </Route>
+
             <Route path="groups">
               <Route index element={<GroupListPage />} />
               <Route path=":groupId" element={<GroupPage />} />
             </Route>
+
             <Route path="favorit" element={<FavoritListPage />} />
           </Route>
         </Routes>

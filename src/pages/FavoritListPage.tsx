@@ -4,8 +4,7 @@ import { Col, Row } from 'react-bootstrap';
 
 import { ContactCard } from 'src/components/ContactCard';
 
-import { selectContacts } from 'src/store/selectors/contactSelectors';
-import { selectFavoriteIds } from 'src/store/selectors/favoriteSelectors';
+import { selectContacts, selectFavoriteIds } from 'src/store/selectors';
 
 export const FavoritListPage = memo(() => {
   const contacts = useSelector(selectContacts);

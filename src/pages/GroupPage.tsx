@@ -7,8 +7,7 @@ import { ContactCard } from 'src/components/ContactCard';
 import { Empty } from 'src/components/Empty';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
 
-import { selectContacts } from 'src/store/selectors/contactSelectors';
-import { selectGroups } from 'src/store/selectors/groupSelectors';
+import { selectContacts, selectGroups } from 'src/store/selectors';
 
 export const GroupPage = memo(() => {
   const { groupId } = useParams<{ groupId: string }>();

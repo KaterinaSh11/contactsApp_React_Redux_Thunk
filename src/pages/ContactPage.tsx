@@ -6,7 +6,7 @@ import { useSelector } from 'react-redux';
 import { ContactCard } from 'src/components/ContactCard';
 import { Empty } from 'src/components/Empty';
 
-import { selectContacts } from 'src/store/selectors/contactSelectors';
+import { selectContacts } from 'src/store/selectors';
 
 export const ContactPage: FC = () => {
   const { contactId } = useParams<{ contactId: string }>();

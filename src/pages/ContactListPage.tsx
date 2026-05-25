@@ -1,44 +1,59 @@
-import React, { memo, useState } from 'react';
-import { useSelector } from 'react-redux';
-import { Col, Row } from 'react-bootstrap';
+import React, { memo, useState } from "react";
+import { useSelector } from "react-redux";
+import { Col, Row, Alert, Spinner } from 'react-bootstrap';
 
-import { ContactCard } from 'src/components/ContactCard';
-import { FilterForm, FilterFormValues } from 'src/components/FilterForm';
+import { ContactCard } from "src/components/ContactCard";
+import { FilterForm, FilterFormValues } from "src/components/FilterForm";
 
-import { ContactDto } from 'src/types/dto/ContactDto';
+import { ContactDto } from "src/types/dto/ContactDto";
 
-import { selectContacts } from 'src/store/selectors/contactSelectors';
-import { selectGroups } from 'src/store/selectors/groupSelectors';
+import { selectContacts, selectGroups, selectContactsLoading, selectContactsError } from "src/store/selectors";
 
 export const ContactListPage = memo(() => {
   const contacts = useSelector(selectContacts);
   const groups = useSelector(selectGroups);
+  const loading = useSelector(selectContactsLoading);
+  const error = useSelector(selectContactsError);
 
-  const [filter, setFilter] =
-    useState<Partial<FilterFormValues>>({});
+  const [filter, setFilter] = useState<Partial<FilterFormValues>>({});
 
   const onSubmit = (fv: Partial<FilterFormValues>) => {
     setFilter(fv);
   };
+
+   if (loading) {
+    return (
+      <div className="text-center">
+        <Spinner animation="border" />
+        <div>Загрузка контактов...</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <Alert variant="danger">
+        {error}
+      </Alert>
+    );
+  }
 
   let filteredContacts: ContactDto[] = contacts;
 
   if (filter.name) {
     const name = filter.name.toLowerCase();
 
-    filteredContacts = filteredContacts.filter(contact =>
-      contact.name.toLowerCase().includes(name)
+    filteredContacts = filteredContacts.filter((contact) =>
+      contact.name.toLowerCase().includes(name),
     );
   }
 
   if (filter.groupId) {
-    const group = groups.find(
-      group => group.id === filter.groupId
-    );
+    const group = groups.find((group) => group.id === filter.groupId);
 
     if (group) {
-      filteredContacts = filteredContacts.filter(contact =>
-        group.contactIds.includes(contact.id)
+      filteredContacts = filteredContacts.filter((contact) =>
+        group.contactIds.includes(contact.id),
       );
     }
   }
@@ -57,10 +72,7 @@ export const ContactListPage = memo(() => {
         <Row xxl={4} className="g-4">
           {filteredContacts.map(contact => (
             <Col key={contact.id}>
-              <ContactCard
-                contact={contact}
-                withLink
-              />
+              <ContactCard contact={contact} withLink />
             </Col>
           ))}
         </Row>
